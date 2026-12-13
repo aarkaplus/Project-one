@@ -1,6 +1,7 @@
 
 # 🚀 My Frontend Development Projects
 
+![Project One Banner](Project-one-banner.png.png)
 ![Frontend](https://img.shields.io/badge/Frontend-Developer-0ea5e9?style=for-the-badge)
 ![Projects](https://img.shields.io/badge/Projects-04-2563eb?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-In_Development-22c55e?style=for-the-badge)
