@@ -19,19 +19,21 @@ I am a frontend developer in progress, passionate about building modern, respons
 
 My goal is to become a professional frontend developer.
 
+
 ## 📂 My Projects
 
-### 01 — ☕ Kafei Spot
-A modern restaurant website with a professional user interface.
+### 01 — ☕ [Kafei Spot](./projects/kafei-spot)
+A modern restaurant website.
 
-### 02 — 🛒 SomTechStore
-A technology e-commerce website for showcasing and selling products.
+### 02 — 🛒 [SomTechStore](./projects/somtechstore)
+A technology e-commerce website.
 
-### 03 — 📊 E-commerce Management Dashboard
-A modern dashboard interface for e-commerce management.
+### 03 — 📊 [E-commerce Management Dashboard](./projects/commerceos)
+A modern e-commerce management dashboard.
 
-### 04 — 💼 Developer Portfolio
-A personal portfolio showcasing frontend development skills and projects.
+### 04 — 💼 [Developer Portfolio](./src)
+My personal React developer portfolio.
+
 
 ## 🛠️ Technologies
 
