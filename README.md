@@ -1,64 +1,75 @@
-# Mohamed Osman Mudey — Frontend Developer Portfolio
+# 🚀 My Frontend Development Projects
 
-A responsive personal portfolio built with **HTML5, CSS3, JavaScript ES6+, React.js and Vite**.
+\<p align="center">   \<img src="[https://img.shields.io/badge/Frontend-Development-0ea5e9?style=for-the-badge&logo=visualstudiocode&logoColor=white](https://img.shields.io/badge/Frontend-Development-0ea5e9?style=for-the-badge\&logo=visualstudiocode\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Projects-04-2563eb?style=for-the-badge](https://img.shields.io/badge/Projects-04-2563eb?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Status-In%20Development-22c55e?style=for-the-badge](https://img.shields.io/badge/Status-In%20Development-22c55e?style=for-the-badge)" /> \</p>
 
-## Features
-- Responsive layout for desktop, tablet and mobile
-- Dark / light theme toggle
-- Mobile navigation menu
-- About, skills, projects, process and contact sections
-- Contact form interaction (frontend demonstration)
-- Project cards for Kafei Spot, SomTechStore and CommerceOS
-- Lucide icons
+\<h2 align="center">Welcome to My Projects Repository 👋\</h2>
 
-## Run locally
-1. Install Node.js (LTS).
-2. Extract this ZIP and open the project folder in VS Code.
-3. Open VS Code Terminal and run:
+This repository contains four frontend development projects created to practice, improve, and demonstrate my web development skills.
 
-```bash
-npm install
-npm run dev
-```
+## 👨‍💻 About Me
 
-4. Open the local URL printed in the terminal (usually `http://localhost:5173`).
+I am a frontend developer in progress, learning and building modern, responsive, and user-friendly web applications.
 
-## Before publishing
-- Replace the sample GitHub, LinkedIn and email links with your real profiles.
-- Add real project URLs when your projects are deployed.
-- The contact form is a frontend demo only. Connect a backend or email service to receive messages.
-- Add a real CV PDF and update the hero section if you want a CV download button.
+My goal is to become a professional developer by creating real-world projects and improving my coding skills.
 
-## Build for production
+## 📁 My Projects
 
-```bash
-npm run build
-npm run preview
-```
+### 01. ☕ Kafei Spot
 
+A modern restaurant website project.
 
-## Standalone project websites
-When the portfolio is running with `npm run dev`, each project opens as its own website in a new tab:
-- Kafei Spot: `/projects/kafei-spot/index.html`
-- SomTechStore: `/projects/somtechstore/index.html`
-- CommerceOS: `/projects/commerceos/index.html`
+- Restaurant website design
+- Responsive user interface
+- Modern frontend development
 
-These are separate frontend demo websites served from the portfolio's `public/projects` folder. SomTechStore cart is a demo; checkout is not connected to payments. CommerceOS uses sample data and is not connected to a live database or store.
+[📂 View Kafei Spot](./projects/Kafei-Spot)
 
-## React-powered standalone projects
+### 02. 🛒 SomTechStore
 
-All three portfolio projects are now independent React applications with their own HTML entry point, React `main.jsx`, component-based `App.jsx`, and plain CSS stylesheet. They are included as Vite multi-page entries, so the root install and dev server run the portfolio and all three projects together.
+A technology e-commerce store project.
 
-- Portfolio: `/`
-- Kafei Spot React app: `/projects/kafei-spot/`
-- SomTechStore React app: `/projects/somtechstore/`
-- CommerceOS React app: `/projects/commerceos/`
+- Online shopping interface
+- Technology products showcase
+- Modern e-commerce design
 
-Run once from the project root:
-```bash
-npm install
-npm run dev
-```
-Then use each portfolio card's **Open live project** link. For a production build, run `npm run build`.
+[📂 View SomTechStore](./projects/SomTechStore)
 
-Note: SomTechStore checkout is a frontend demo and is not connected to a payment provider or backend. CommerceOS uses sample data; it has no live database or Shopify integration. Dashboard edits are temporary in browser state.
+### 03. 📊 E-commerce Management Dashboard
+
+A dashboard project for managing an e-commerce store.
+
+- Dashboard interface
+- Management-focused layout
+- Modern user interface
+
+[📂 View Dashboard](./projects/E-commerce-Management-Dashboard)
+
+### 04. 💼 Developer Portfolio
+
+A personal portfolio website project.
+
+- Developer introduction
+- Projects showcase
+- Professional portfolio layout
+
+[📂 View Portfolio](./projects/Developer-Portfolio)
+
+## 🛠️ Technologies
+
+\<p>   \<img src="[https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge\&logo=tailwindcss\&logoColor=white)" /> \</p>
+
+## 🎯 My Goals
+
+- Improve my frontend development skills.
+- Build professional websites.
+- Learn modern development tools.
+- Create real-world projects.
+- Become a professional frontend developer.
+
+## 📬 Connect With Me
+
+**GitHub:** [@aarkaplus](https://github.com/aarkaplus)
+
+---
+
+\<p align="center">   \<b>Built with passion and dedication to frontend development ❤️\</b> \</p>
