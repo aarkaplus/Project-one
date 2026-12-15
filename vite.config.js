@@ -1,10 +1,18 @@
+
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { resolve } from 'node:path'
+import { resolve } from 'path'
 
 export default defineConfig({
+  base: '/Project-one/',
+
   plugins: [react()],
+
   build: {
+    outDir: 'dist',
+    assetsDir: 'assets',
+    sourcemap: false,
+
     rollupOptions: {
       input: {
         portfolio: resolve(__dirname, 'index.html'),
