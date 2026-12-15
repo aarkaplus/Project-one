@@ -102,6 +102,9 @@ export default function App() {
   const [name, setName] = useState("");
   const [stock, setStock] = useState("10");
 
+  // MOBILE MENU
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   // ========================================
   // SEARCH AND FILTER
   // ========================================
@@ -161,21 +164,37 @@ export default function App() {
   };
 
   // ========================================
+  // CLOSE MOBILE MENU
+  // ========================================
+
+  const selectTab = (tabName) => {
+    setTab(tabName);
+    setMobileMenuOpen(false);
+  };
+
+  // ========================================
   // DASHBOARD LAYOUT
   // ========================================
 
   return (
-    <div
-      className="shell"
-      style={{
-        display: "grid",
-        gridTemplateColumns: "235px minmax(0, 1fr)",
-        minHeight: "100vh",
-      }}
-    >
+    <div className="shell">
+
+      {/* MOBILE MENU OVERLAY */}
+
+      {mobileMenuOpen && (
+        <button
+          className="sidebar-overlay"
+          aria-label="Close navigation menu"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+
       {/* SIDEBAR */}
 
       <aside
+        className={`sidebar ${
+          mobileMenuOpen ? "sidebar-open" : ""
+        }`}
         style={{
           background: "#111b32",
           color: "#fff",
@@ -205,7 +224,7 @@ export default function App() {
           {navigation.map((item) => (
             <button
               key={item.name}
-              onClick={() => setTab(item.name)}
+              onClick={() => selectTab(item.name)}
               style={{
                 display: "block",
                 width: "100%",
@@ -246,14 +265,26 @@ export default function App() {
 
       {/* MAIN CONTENT */}
 
-      <div style={{ minWidth: 0 }}>
+      <div className="main-content" style={{ minWidth: 0 }}>
+
         {/* HEADER */}
 
         <header
           className="top"
           style={{ position: "static" }}
         >
-          <div>
+          <button
+            className="mobile-menu-button"
+            onClick={() =>
+              setMobileMenuOpen(!mobileMenuOpen)
+            }
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? "✕" : "☰"}
+          </button>
+
+          <div className="header-title">
             <b>{tab}</b>
 
             <div
@@ -275,9 +306,8 @@ export default function App() {
           className="wrap"
           style={{ paddingTop: 30, minWidth: 0 }}
         >
-          {/* =================================
-              OVERVIEW
-          ================================= */}
+
+          {/* OVERVIEW */}
 
           {tab === "Overview" && (
             <>
@@ -404,9 +434,7 @@ export default function App() {
             </>
           )}
 
-          {/* =================================
-              ORDERS
-          ================================= */}
+          {/* ORDERS */}
 
           {tab === "Orders" && (
             <>
@@ -423,8 +451,6 @@ export default function App() {
                   {visibleOrders.length} results
                 </span>
               </div>
-
-              {/* SEARCH AND FILTER */}
 
               <div className="toolbar">
                 <input
@@ -463,9 +489,7 @@ export default function App() {
             </>
           )}
 
-          {/* =================================
-              PRODUCTS
-          ================================= */}
+          {/* PRODUCTS */}
 
           {tab === "Products" && (
             <>
@@ -506,7 +530,6 @@ export default function App() {
                         </td>
 
                         <td>{product.sku}</td>
-
                         <td>{product.stock}</td>
 
                         <td>
@@ -537,9 +560,7 @@ export default function App() {
             </>
           )}
 
-          {/* =================================
-              CUSTOMERS
-          ================================= */}
+          {/* CUSTOMERS */}
 
           {tab === "Customers" && (
             <>
@@ -569,9 +590,7 @@ export default function App() {
             </>
           )}
 
-          {/* =================================
-              ANALYTICS
-          ================================= */}
+          {/* ANALYTICS */}
 
           {tab === "Analytics" && (
             <>
@@ -609,9 +628,7 @@ export default function App() {
             </>
           )}
 
-          {/* =================================
-              SETTINGS
-          ================================= */}
+          {/* SETTINGS */}
 
           {tab === "Settings" && (
             <>
@@ -625,9 +642,7 @@ export default function App() {
                 <h3>Store profile</h3>
 
                 <p>Store name: SomTechStore</p>
-
                 <p>Dashboard mode: Demo data</p>
-
                 <p>Backend connection: Not configured</p>
               </div>
             </>
@@ -649,9 +664,7 @@ export default function App() {
         </main>
       </div>
 
-      {/* =====================================
-          ADD PRODUCT MODAL
-      ===================================== */}
+      {/* ADD PRODUCT MODAL */}
 
       {modal && (
         <div
@@ -661,7 +674,7 @@ export default function App() {
             background: "#10182888",
             display: "grid",
             placeItems: "center",
-            zIndex: 50,
+            zIndex: 1100,
             padding: 20,
           }}
         >
@@ -763,9 +776,7 @@ function OrderTable({ orders, updateStatus }) {
               </td>
 
               <td>{order.customer}</td>
-
               <td>{order.product}</td>
-
               <td>{order.date}</td>
 
               <td>

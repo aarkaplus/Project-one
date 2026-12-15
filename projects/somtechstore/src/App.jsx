@@ -2,70 +2,68 @@
 import { useMemo, useState } from "react";
 import "./styles.css";
 
-// ==========================================
-// SOMTECHSTORE - PRODUCT DATA
-// ==========================================
-
 const products = [
   {
     id: 1,
     name: "360° Spiral Phone Stand",
     category: "Phone Accessories",
     price: 12.99,
-    old: 17.99,
-    icon: "📱",
-    desc: "Flexible viewing angles for hands-free phone and tablet use.",
+    oldPrice: 17.99,
+    image: "https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=900&q=85",
+    description: "Enjoy comfortable hands-free viewing with an adjustable phone stand.",
+    tag: "Best Seller",
   },
   {
     id: 2,
     name: "USB-C Multiport Hub",
     category: "Laptop & Desk",
     price: 18.5,
-    old: 24.0,
-    icon: "🔌",
-    desc: "Add useful connections to your everyday laptop setup.",
+    oldPrice: 24,
+    image: "https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=900&q=85",
+    description: "Connect your essential devices with one compact USB-C hub.",
+    tag: "Popular",
   },
   {
     id: 3,
     name: "Tech Cleaning Kit",
     category: "Tech Cleaning",
     price: 7.99,
-    old: 10.5,
-    icon: "🧼",
-    desc: "A compact kit to keep keyboards, screens and earbuds clean.",
+    oldPrice: 10.5,
+    image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=85",
+    description: "Keep your everyday electronics clean and looking their best.",
+    tag: "Great Value",
   },
   {
     id: 4,
     name: "Wooden Headphone Stand",
     category: "Laptop & Desk",
-    price: 15.0,
-    old: 19.0,
-    icon: "🎧",
-    desc: "Keep your headphones stored neatly on your desk.",
+    price: 15,
+    oldPrice: 19,
+    image: "https://images.unsplash.com/photo-1593078166035-9b8e6c5c3b1a?auto=format&fit=crop&w=900&q=85",
+    description: "Organize your desk with a stylish and practical headphone stand.",
+    tag: "New",
   },
   {
     id: 5,
     name: "Bluetooth Sports Earphones",
     category: "Phone Accessories",
-    price: 22.0,
-    old: 29.0,
-    icon: "🎵",
-    desc: "Lightweight wireless audio for everyday movement.",
+    price: 22,
+    oldPrice: 29,
+    image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
+    description: "Enjoy your favorite music while working, traveling or exercising.",
+    tag: "Popular",
   },
   {
     id: 6,
     name: "Keyboard Cleaning Brush",
     category: "Tech Cleaning",
     price: 5.5,
-    old: 7.0,
-    icon: "🖌️",
-    desc: "Reach small spaces and remove everyday desk dust.",
+    oldPrice: 7,
+    image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85",
+    description: "Remove dust and dirt from your keyboard and hard-to-reach areas.",
+    tag: "Budget Pick",
   },
 ];
-
-// ==========================================
-// PRODUCT CATEGORIES
-// ==========================================
 
 const categories = [
   "All",
@@ -74,564 +72,463 @@ const categories = [
   "Tech Cleaning",
 ];
 
-// ==========================================
-// MAIN APPLICATION
-// ==========================================
-
-export default function App() {
-  // APPLICATION STATE
-
+function App() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [cart, setCart] = useState([]);
-  const [open, setOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [notice, setNotice] = useState("");
 
-  // ========================================
-  // SEARCH AND FILTER PRODUCTS
-  // ========================================
-
-  const filtered = useMemo(() => {
+  const filteredProducts = useMemo(() => {
     return products.filter((product) => {
       const matchesCategory =
-        category === "All" ||
-        product.category === category;
+        category === "All" || product.category === category;
 
-      const matchesSearch = product.name
-        .toLowerCase()
-        .includes(query.toLowerCase());
+      const matchesSearch =
+        product.name.toLowerCase().includes(query.toLowerCase()) ||
+        product.description.toLowerCase().includes(query.toLowerCase());
 
       return matchesCategory && matchesSearch;
     });
-  }, [category, query]);
+  }, [query, category]);
 
-  // ========================================
-  // CART CALCULATIONS
-  // ========================================
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
-  const count = cart.reduce(
-    (total, product) => total + product.qty,
+  const cartTotal = cart.reduce(
+    (total, item) => total + item.price * item.quantity,
     0
   );
 
-  const total = cart.reduce(
-    (sum, product) =>
-      sum + product.price * product.qty,
-    0
-  );
+  const addToCart = (product) => {
+    setCart((previous) => {
+      const existing = previous.find((item) => item.id === product.id);
 
-  // ========================================
-  // ADD PRODUCT TO CART
-  // ========================================
-
-  const add = (product) => {
-    setCart((previousCart) => {
-      const found = previousCart.find(
-        (item) => item.id === product.id
-      );
-
-      if (found) {
-        return previousCart.map((item) =>
+      if (existing) {
+        return previous.map((item) =>
           item.id === product.id
-            ? { ...item, qty: item.qty + 1 }
+            ? { ...item, quantity: item.quantity + 1 }
             : item
         );
       }
 
-      return [
-        ...previousCart,
-        { ...product, qty: 1 },
-      ];
+      return [...previous, { ...product, quantity: 1 }];
     });
+
+    setNotice(`${product.name} added to cart`);
+    window.setTimeout(() => setNotice(""), 2500);
   };
 
-  // ========================================
-  // CHANGE PRODUCT QUANTITY
-  // ========================================
-
-  const change = (id, delta) => {
-    setCart((previousCart) =>
-      previousCart
-        .map((product) =>
-          product.id === id
-            ? {
-                ...product,
-                qty: product.qty + delta,
-              }
-            : product
+  const changeQuantity = (id, amount) => {
+    setCart((previous) =>
+      previous
+        .map((item) =>
+          item.id === id
+            ? { ...item, quantity: item.quantity + amount }
+            : item
         )
-        .filter((product) => product.qty > 0)
+        .filter((item) => item.quantity > 0)
     );
   };
-
-  // ========================================
-  // CHECKOUT
-  // ========================================
 
   const checkout = () => {
+    if (!cart.length) return;
+
     alert(
-      "Demo only: checkout/payment gateway is not connected."
+      `Demo checkout successful!\nTotal: $${cartTotal.toFixed(2)}\n\nConnect a payment provider to accept real orders.`
     );
+
+    setCart([]);
+    setCartOpen(false);
   };
 
-  // ========================================
-  // MAIN USER INTERFACE
-  // ========================================
+  const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
     <div className="shell">
 
-      {/* ==================================
-          HEADER / NAVIGATION
-      ================================== */}
-
+      {/* HEADER */}
       <header className="top">
-
-        <a className="brand" href="#home">
-          Som<span>Tech</span>Store.
+        <a href="#home" className="brand" onClick={closeMobileMenu}>
+          Som<span>Tech</span>Store
         </a>
 
-        <nav className="nav">
-          <a href="#products">Products</a>
-          <a href="#benefits">Why us</a>
-
-          <a className="back" href="/">
-            ← Portfolio
+        <nav className={`nav ${mobileMenuOpen ? "nav-open" : ""}`}>
+          <a href="#home" onClick={closeMobileMenu}>Home</a>
+          <a href="#products" onClick={closeMobileMenu}>Products</a>
+          <a href="#why-us" onClick={closeMobileMenu}>Why Us</a>
+          <a href="#contact" onClick={closeMobileMenu}>Contact</a>
+          <a
+            href={`${import.meta.env.BASE_URL}`}
+            className="back"
+            onClick={closeMobileMenu}
+          >
+            Portfolio
           </a>
         </nav>
 
-        <button
-          className="btn"
-          onClick={() => setOpen(!open)}
-        >
-          Cart · {count}
-        </button>
+        <div className="header-actions">
+          <button
+            className="cart-button"
+            onClick={() => setCartOpen(true)}
+            aria-label="Open shopping cart"
+          >
+            <span>Cart</span>
+            <span className="cart-count">{cartCount}</span>
+          </button>
 
+          <button
+            className={`menu ${mobileMenuOpen ? "menu-active" : ""}`}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </header>
 
-      {/* ==================================
-          HERO SECTION
-      ================================== */}
-
-      <section className="hero" id="home">
-
-        <div>
-
-          <div className="eyebrow">
-            SMART TECH · EVERYDAY VALUE
-          </div>
-
-          <h1>
-            Make your tech
-            <br />
-            work smarter.
-          </h1>
-
-          <p className="lead">
-            Useful accessories for your phone,
-            laptop and workspace. Discover practical
-            picks designed to make everyday
-            technology easier.
-          </p>
-
-          <a className="btn" href="#products">
-            Shop collection ↗
-          </a>
-
-        </div>
-
-        <div className="hero-mark">
-          ⌘
-        </div>
-
-      </section>
-
-      {/* ==================================
-          PRODUCT COLLECTION
-      ================================== */}
-
-      <main className="wrap" id="products">
-
-        {/* SECTION HEADING */}
-
-        <div className="section-head">
-
-          <div>
-
-            <div className="eyebrow">
-              THE EVERYDAY TECH EDIT
-            </div>
-
-            <h2>Featured products</h2>
-
-          </div>
-
-          <span
-            className="muted"
-            style={{ fontSize: 12 }}
-          >
-            {filtered.length} products
-          </span>
-
-        </div>
-
-        {/* SEARCH AND CATEGORY FILTER */}
-
-        <div className="toolbar">
-
-          <input
-            className="field"
-            value={query}
-            onChange={(event) =>
-              setQuery(event.target.value)
-            }
-            placeholder="Search products..."
-          />
-
-          {categories.map((item) => (
-            <button
-              key={item}
-              className={
-                "btn " +
-                (category === item
-                  ? ""
-                  : "secondary")
-              }
-              onClick={() => setCategory(item)}
-            >
-              {item}
-            </button>
-          ))}
-
-        </div>
-
-        {/* PRODUCT GRID */}
-
-        <div className="grid">
-
-          {filtered.map((product) => (
-            <article
-              className="card"
-              key={product.id}
-            >
-
-              {/* PRODUCT IMAGE AREA */}
-
-              <div
-                style={{
-                  height: 135,
-                  borderRadius: 13,
-                  background: "#f0f5ff",
-                  display: "grid",
-                  placeItems: "center",
-                  fontSize: 55,
-                }}
-              >
-                {product.icon}
-              </div>
-
-              {/* PRODUCT CATEGORY */}
-
-              <p
-                className="eyebrow"
-                style={{ marginTop: 18 }}
-              >
-                {product.category}
-              </p>
-
-              {/* PRODUCT INFORMATION */}
-
-              <h3>{product.name}</h3>
-
-              <p>{product.desc}</p>
-
-              {/* PRODUCT PRICE */}
-
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 9,
-                  margin: "15px 0",
-                }}
-              >
-
-                <span className="price">
-                  ${product.price.toFixed(2)}
-                </span>
-
-                <del
-                  className="muted"
-                  style={{ fontSize: 12 }}
-                >
-                  ${product.old.toFixed(2)}
-                </del>
-
-              </div>
-
-              {/* ADD TO CART */}
-
-              <button
-                className="btn"
-                onClick={() => add(product)}
-              >
-                Add to cart +
-              </button>
-
-            </article>
-          ))}
-
-          {/* EMPTY SEARCH RESULTS */}
-
-          {filtered.length === 0 && (
-            <div className="empty">
-              No products found. Try another search.
-            </div>
-          )}
-
-        </div>
-
-        {/* ==================================
-            WHY CHOOSE US
-        ================================== */}
-
-        <section
-          id="benefits"
-          style={{ marginTop: 48 }}
-        >
-
-          <div className="grid">
-
-            <article className="card">
-
-              <div className="eyebrow">
-                01 · PRACTICAL
-              </div>
-
-              <h3>Useful by design</h3>
-
-              <p>
-                Products selected to solve small
-                everyday tech problems.
-              </p>
-
-            </article>
-
-            <article className="card">
-
-              <div className="eyebrow">
-                02 · SIMPLE
-              </div>
-
-              <h3>Easy shopping</h3>
-
-              <p>
-                Clear categories and quick
-                product discovery.
-              </p>
-
-            </article>
-
-            <article className="card">
-
-              <div className="eyebrow">
-                03 · VALUE
-              </div>
-
-              <h3>Everyday value</h3>
-
-              <p>
-                Functional accessories for your
-                daily setup.
-              </p>
-
-            </article>
-
-          </div>
-
-        </section>
-
-      </main>
-
-      {/* ==================================
-          SHOPPING CART DRAWER
-      ================================== */}
-
-      {open && (
-
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "#11182788",
-            zIndex: 30,
-            display: "flex",
-            justifyContent: "end",
-          }}
-          onClick={() => setOpen(false)}
-        >
-
-          <aside
-            onClick={(event) =>
-              event.stopPropagation()
-            }
-            style={{
-              background: "#fff",
-              width: "min(420px, 100%)",
-              height: "100%",
-              padding: 25,
-              overflow: "auto",
-            }}
-          >
-
-            {/* CART HEADER */}
-
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: 10,
-              }}
-            >
-
-              <h2 style={{ fontFamily: "Manrope" }}>
-                Your cart ({count})
-              </h2>
-
-              <button
-                className="btn secondary"
-                onClick={() => setOpen(false)}
-              >
-                Close
-              </button>
-
-            </div>
-
-            {/* EMPTY CART */}
-
-            {cart.length === 0 ? (
-
-              <p className="empty">
-                Your cart is empty.
-              </p>
-
-            ) : (
-
-              /* CART PRODUCTS */
-
-              cart.map((product) => (
-
-                <div
-                  key={product.id}
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: 10,
-                    padding: "16px 0",
-                    borderBottom: "1px solid #eee",
-                  }}
-                >
-
-                  <div>
-
-                    <b style={{ fontSize: 13 }}>
-                      {product.name}
-                    </b>
-
-                    <p className="muted">
-                      ${product.price.toFixed(2)} each
-                    </p>
-
-                    {/* QUANTITY CONTROLS */}
-
-                    <button
-                      className="btn secondary"
-                      onClick={() =>
-                        change(product.id, -1)
-                      }
-                      aria-label="Decrease quantity"
-                    >
-                      −
-                    </button>
-
-                    <b style={{ margin: "0 10px" }}>
-                      {product.qty}
-                    </b>
-
-                    <button
-                      className="btn secondary"
-                      onClick={() =>
-                        change(product.id, 1)
-                      }
-                      aria-label="Increase quantity"
-                    >
-                      +
-                    </button>
-
-                  </div>
-
-                  {/* ITEM TOTAL */}
-
-                  <b>
-                    $
-                    {(
-                      product.price * product.qty
-                    ).toFixed(2)}
-                  </b>
-
-                </div>
-
-              ))
-
-            )}
-
-            {/* CART TOTAL */}
-
-            <h3>
-              Total: ${total.toFixed(2)}
-            </h3>
-
-            {/* CHECKOUT */}
-
-            <button
-              className="btn"
-              style={{ width: "100%" }}
-              onClick={checkout}
-            >
-              Proceed to checkout
-            </button>
-
-            <p
-              className="muted"
-              style={{ fontSize: 11 }}
-            >
-              Demo storefront only. No live payments
-              or order backend.
+      <main>
+        {/* HERO */}
+        <section className="hero" id="home">
+          <div className="hero-content">
+            <span className="eyebrow">SMART TECH. BETTER EVERYDAY.</span>
+
+            <h1>
+              Make your tech
+              <br />
+              work <span>smarter.</span>
+            </h1>
+
+            <p className="lead">
+              Discover practical tech accessories designed to simplify
+              your everyday life. Better setups start here.
             </p>
 
-          </aside>
+            <div className="hero-actions">
+              <a href="#products" className="btn">
+                Explore Products <span>→</span>
+              </a>
+              <a href="#why-us" className="text-link">
+                Why SomTechStore?
+              </a>
+            </div>
 
-        </div>
+            <div className="hero-trust">
+              <div className="trust-item">
+                <strong>Quality</strong>
+                <span>Useful products</span>
+              </div>
+              <div className="trust-item">
+                <strong>Smart Picks</strong>
+                <span>Everyday essentials</span>
+              </div>
+              <div className="trust-item">
+                <strong>Simple</strong>
+                <span>Easy shopping</span>
+              </div>
+            </div>
+          </div>
 
-      )}
+          <div className="hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1200&q=90"
+              alt="Modern technology accessories on a desk"
+            />
+            <div className="image-label">
+              <span>THE SMARTER SETUP</span>
+              <strong>Upgrade your everyday.</strong>
+            </div>
+          </div>
+        </section>
 
-      {/* ==================================
-          FOOTER
-      ================================== */}
+        {/* BENEFIT STRIP */}
+        <section className="benefit-strip">
+          <div>
+            <span className="benefit-icon">01</span>
+            <p>Practical Tech Accessories</p>
+          </div>
+          <div>
+            <span className="benefit-icon">02</span>
+            <p>Carefully Selected Products</p>
+          </div>
+          <div>
+            <span className="benefit-icon">03</span>
+            <p>Designed for Everyday Use</p>
+          </div>
+        </section>
 
+        {/* PRODUCTS */}
+        <section className="products-section wrap" id="products">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">OUR COLLECTION</span>
+              <h2>Explore our products</h2>
+              <p className="muted">
+                Useful accessories for your devices and workspace.
+              </p>
+            </div>
+
+            <span className="product-count">
+              {filteredProducts.length} Products
+            </span>
+          </div>
+
+          <div className="toolbar">
+            <input
+              className="field"
+              type="search"
+              placeholder="Search products..."
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+
+            <select
+              className="select"
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+            >
+              {categories.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="grid">
+            {filteredProducts.map((product) => (
+              <article className="card" key={product.id}>
+                <div className="product-image">
+                  <img src={product.image} alt={product.name} loading="lazy" />
+                  <span className="product-tag">{product.tag}</span>
+                </div>
+
+                <div className="product-info">
+                  <span className="pill">{product.category}</span>
+
+                  <h3>{product.name}</h3>
+
+                  <p>{product.description}</p>
+
+                  <div className="product-bottom">
+                    <div className="price-group">
+                      <span className="price">
+                        ${product.price.toFixed(2)}
+                      </span>
+                      <del>${product.oldPrice.toFixed(2)}</del>
+                    </div>
+
+                    <button
+                      className="btn add-button"
+                      onClick={() => addToCart(product)}
+                    >
+                      Add to Cart +
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {filteredProducts.length === 0 && (
+            <div className="empty">
+              <h3>No products found</h3>
+              <p>Try another search or category.</p>
+              <button
+                className="btn"
+                onClick={() => {
+                  setQuery("");
+                  setCategory("All");
+                }}
+              >
+                Clear Filters
+              </button>
+            </div>
+          )}
+        </section>
+
+        {/* WHY US */}
+        <section className="why-section" id="why-us">
+          <div className="wrap">
+            <div className="why-heading">
+              <span className="eyebrow">WHY SOMTECHSTORE</span>
+              <h2>Technology made simple.</h2>
+              <p>
+                We focus on useful accessories that make your devices,
+                workspace and daily routine better.
+              </p>
+            </div>
+
+            <div className="why-grid">
+              <div className="why-card">
+                <span className="why-number">01</span>
+                <h3>Useful Products</h3>
+                <p>
+                  Discover practical accessories selected for everyday
+                  technology needs.
+                </p>
+              </div>
+
+              <div className="why-card">
+                <span className="why-number">02</span>
+                <h3>Smart Choices</h3>
+                <p>
+                  Find simple solutions for your phone, laptop and
+                  workspace.
+                </p>
+              </div>
+
+              <div className="why-card">
+                <span className="why-number">03</span>
+                <h3>Easy Shopping</h3>
+                <p>
+                  Browse our collection, compare products and add
+                  your favorites to your cart.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section className="contact-section wrap" id="contact">
+          <div className="contact-content">
+            <div>
+              <span className="eyebrow">GET IN TOUCH</span>
+              <h2>Need help choosing?</h2>
+              <p>
+                Have a question about our products? Get in touch with
+                the SomTechStore team.
+              </p>
+            </div>
+
+            <a
+              className="btn contact-button"
+              href="mailto:somtechstore6@gmail.com"
+            >
+              Contact Us →
+            </a>
+          </div>
+        </section>
+      </main>
+
+      {/* FOOTER */}
       <footer className="footer">
-
-        <span>
-          © 2026 SomTechStore
-        </span>
-
-        <a href="/">
-          Back to developer portfolio ↗
+        <a href="#home" className="brand">
+          Som<span>Tech</span>Store
         </a>
 
+        <p>Smart technology for everyday life.</p>
+
+        <span>© {new Date().getFullYear()} SomTechStore. All rights reserved.</span>
       </footer>
 
+      {/* NOTIFICATION */}
+      {notice && (
+        <div className="notice">
+          <span>✓</span> {notice}
+        </div>
+      )}
+
+      {/* CART OVERLAY */}
+      {cartOpen && (
+        <div
+          className="cart-overlay"
+          onClick={() => setCartOpen(false)}
+        >
+          <aside
+            className="cart-drawer"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="cart-header">
+              <div>
+                <span className="eyebrow">YOUR SHOPPING</span>
+                <h2>Your Cart ({cartCount})</h2>
+              </div>
+
+              <button
+                className="close-cart"
+                onClick={() => setCartOpen(false)}
+                aria-label="Close cart"
+              >
+                ×
+              </button>
+            </div>
+
+            {cart.length === 0 ? (
+              <div className="empty-cart">
+                <div className="empty-cart-icon">🛍</div>
+                <h3>Your cart is empty</h3>
+                <p>Explore our products and find something useful.</p>
+                <button
+                  className="btn"
+                  onClick={() => setCartOpen(false)}
+                >
+                  Continue Shopping
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="cart-items">
+                  {cart.map((item) => (
+                    <div className="cart-item" key={item.id}>
+                      <img src={item.image} alt={item.name} />
+
+                      <div className="cart-item-info">
+                        <h4>{item.name}</h4>
+                        <strong>${item.price.toFixed(2)}</strong>
+
+                        <div className="quantity">
+                          <button
+                            onClick={() => changeQuantity(item.id, -1)}
+                            aria-label="Decrease quantity"
+                          >
+                            −
+                          </button>
+
+                          <span>{item.quantity}</span>
+
+                          <button
+                            onClick={() => changeQuantity(item.id, 1)}
+                            aria-label="Increase quantity"
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="cart-summary">
+                  <div className="subtotal">
+                    <span>Subtotal</span>
+                    <strong>${cartTotal.toFixed(2)}</strong>
+                  </div>
+
+                  <p>Shipping and taxes are calculated at checkout.</p>
+
+                  <button className="btn checkout-button" onClick={checkout}>
+                    Continue to Checkout →
+                  </button>
+
+                  <button
+                    className="continue-button"
+                    onClick={() => setCartOpen(false)}
+                  >
+                    Continue Shopping
+                  </button>
+                </div>
+              </>
+            )}
+          </aside>
+        </div>
+      )}
     </div>
   );
 }
+
+export default App;
