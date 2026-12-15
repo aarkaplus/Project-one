@@ -36,7 +36,7 @@ const projects = [
     tags: ['React', 'JavaScript', 'CSS'],
     tone: 'coffee',
     icon: '☕',
-    link: '/projects/kafei-spot/',
+    link: `${import.meta.env.BASE_URL}projects/kafei-spot/`,
   },
   {
     number: '02',
@@ -47,7 +47,7 @@ const projects = [
     tags: ['React', 'Vite', 'CSS'],
     tone: 'store',
     icon: '⌘',
-    link: '/projects/somtechstore/',
+    link: `${import.meta.env.BASE_URL}projects/somtechstore/`,
   },
   {
     number: '03',
@@ -58,7 +58,7 @@ const projects = [
     tags: ['React', 'JavaScript', 'CSS'],
     tone: 'dashboard',
     icon: '▦',
-    link: '/projects/commerceos/',
+    link: `${import.meta.env.BASE_URL}projects/commerceos/`,
   },
 ];
 
